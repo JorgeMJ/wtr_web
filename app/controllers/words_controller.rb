@@ -115,7 +115,8 @@ class WordsController < ApplicationController
 
   private def destroy_nemo_word
     nemo_child = NemoChild.find_by(child_id: @word.child.id)
-    nemo_word = NemoWord.find_by(nemo_child_id: nemo_child.id, word: @word.word)
+    return unless nemo_child
+    nemo_word = NemoWord.find_by(nemo_child_id: nemo_child.id, encoded_attr: @word.encoded_attr)
     nemo_word&.destroy
   end
 

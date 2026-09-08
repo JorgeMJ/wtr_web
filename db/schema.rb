@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_08_13_121500) do
+ActiveRecord::Schema[7.1].define(version: 2026_09_08_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -56,7 +56,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_08_13_121500) do
     t.datetime "updated_at", null: false
     t.boolean "sign", default: false
     t.date "date"
-    t.index ["nemo_child_id", "word"], name: "index_nemo_words_on_nemo_child_id_and_word", unique: true
+    t.string "encoded_attr"
+    t.index ["nemo_child_id", "encoded_attr"], name: "index_nemo_words_on_nemo_child_id_and_encoded_attr", unique: true
     t.index ["nemo_child_id"], name: "index_nemo_words_on_nemo_child_id"
   end
 
