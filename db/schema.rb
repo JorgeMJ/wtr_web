@@ -67,7 +67,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_08_13_121500) do
     t.datetime "updated_at", null: false
     t.date "date", default: "2026-06-22", null: false
     t.boolean "sign", default: false
-    t.string "encoded_attr", default: "", null: false
+    t.string "encoded_attr"
     t.index ["child_id", "encoded_attr"], name: "index_words_on_child_id_and_encoded_attr", unique: true
     t.index ["child_id"], name: "index_words_on_child_id"
   end
