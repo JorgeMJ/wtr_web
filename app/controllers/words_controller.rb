@@ -101,7 +101,13 @@ class WordsController < ApplicationController
     return unless nemo_child
 
     begin
-      NemoWord.create!(nemo_child_id: nemo_child.id, word: @word.word, date: @word.date, sign: @word.sign)
+      NemoWord.create!(
+        nemo_child_id: nemo_child.id, 
+        word: @word.word,
+        date: @word.date,
+        sign: @word.sign,
+        encoded_attr: @word.encoded_attr  
+      )
     rescue ActiveRecord::RecordNotUnique => e
       Rails.logger.error "Failed to create NemoWord: #{e.message}"
     end
