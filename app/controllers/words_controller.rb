@@ -85,7 +85,13 @@ class WordsController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   private def word_params
-    options = params.require(:word).permit(:word, :child_id, :date, :sign, :sign_idx)
+    options = params.require(:word).permit(
+      :word, 
+      :child_id, 
+      :date, 
+      :sign, 
+      :sign_idx
+    )
     encoded_attr = create_encoded_attr(options)
     options[:encoded_attr] = encoded_attr
     
@@ -116,7 +122,10 @@ class WordsController < ApplicationController
   private def destroy_nemo_word
     nemo_child = NemoChild.find_by(child_id: @word.child.id)
     return unless nemo_child
-    nemo_word = NemoWord.find_by(nemo_child_id: nemo_child.id, encoded_attr: @word.encoded_attr)
+    nemo_word = NemoWord.find_by(
+      nemo_child_id: nemo_child.id,
+      encoded_attr: @word.encoded_attr
+    )
     nemo_word&.destroy
   end
 
