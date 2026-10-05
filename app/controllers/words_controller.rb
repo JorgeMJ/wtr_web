@@ -41,6 +41,7 @@ class WordsController < ApplicationController
     return if @word.word.blank?
     
     respond_to do |format|
+      # debugger
       if @word.save
         format.html { redirect_to account_child_path(@word.child.account, @word.child)}
         format.json { render :show, status: :created, location: @word }
@@ -85,6 +86,7 @@ class WordsController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   private def word_params
+    # debugger
     options = params.require(:word).permit(
       :word, 
       :child_id, 
