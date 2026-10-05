@@ -34,6 +34,7 @@
       <thead>
         <tr>
           <th>Word</th>
+          <th>Sign</th>
           <th>Created</th>
           <th></th>
         </tr>
@@ -42,6 +43,7 @@
         <% @child.words.each do |word| %>
           <tr>
             <td><%= word.word %></td>
+            <td><%= word.sign %></td>
             <td><%= word.date %></td>
             <td><%= button_to "Delete", word, method: :delete, form: { data: { turbo: false } } %></td>
           </tr>
